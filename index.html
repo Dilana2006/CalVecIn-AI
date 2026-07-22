@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CalcVector AI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <h1>🧮 CalcVecIn AI</h1>
+
+    <p>
+        AI-powered Calculus, Vectors & Integration Practice Generator
+    </p>
+
+</header>
+
+
+
+<main>
+
+
+<div class="container">
+
+
+<h2>Create Your Practice Package</h2>
+
+
+<!-- Grade -->
+
+<label>
+🎓 Select Grade
+</label>
+
+<select id="grade">
+
+<option value="Grade 11">
+Grade 11
+</option>
+
+<option value="Grade 12">
+Grade 12
+</option>
+
+</select>
+
+
+
+<!-- Topic -->
+
+<label>
+📚 Select Topic
+</label>
+
+<select id="topic">
+
+
+<option value="Calculus">
+Calculus
+</option>
+
+
+<option value="Vectors">
+Vectors
+</option>
+
+
+<option value="Integration">
+Integration
+</option>
+
+
+</select>
+
+
+
+
+
+<!-- Difficulty -->
+
+
+<label>
+⚡ Difficulty
+</label>
+
+
+<div class="difficulty">
+
+
+<label class="radio-card">
+
+<input type="radio" name="difficulty" value="Easy" checked>
+
+<span>
+🟢 Easy
+</span>
+
+</label>
+
+
+
+<label class="radio-card">
+
+<input type="radio" name="difficulty" value="Intermediate">
+
+<span>
+🟡 Intermediate
+</span>
+
+</label>
+
+
+
+
+<label class="radio-card">
+
+<input type="radio" name="difficulty" value="Hard">
+
+<span>
+🔴 Hard
+</span>
+
+</label>
+
+
+</div>
+
+
+
+
+
+<!-- Question count -->
+
+
+<label>
+📝 Number of Questions
+</label>
+
+
+<select id="questions">
+
+
+<option value="5">
+5 Questions
+</option>
+
+
+<option value="10">
+10 Questions
+</option>
+
+
+<option value="15">
+15 Questions
+</option>
+
+
+<option value="20">
+20 Questions
+</option>
+
+
+</select>
+
+
+
+
+<!-- Comments -->
+
+
+<label>
+
+💬 Additional Instructions
+
+</label>
+
+
+<textarea 
+id="comments"
+placeholder="Example:
+Focus on integration by parts.
+Create more vector application questions.
+Prepare me for a test.">
+
+</textarea>
+
+
+
+
+
+<button onclick="generateWorksheet()">
+
+🚀 Generate Practice Package
+
+</button>
+
+
+
+<div id="status">
+
+</div>
+
+
+
+</div>
+
+
+</main>
+
+
+
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>

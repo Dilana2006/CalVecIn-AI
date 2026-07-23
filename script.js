@@ -1,76 +1,35 @@
-async function generateWorksheet(){
-
-
-const grade =
-document.getElementById("grade").value;
-
+async function generateQuestions(){
 
 
 const topic =
 document.getElementById("topic").value;
 
 
-
 const difficulty =
-document.querySelector(
-'input[name="difficulty"]:checked'
-).value;
+document.getElementById("difficulty").value;
+
+
+const number =
+document.getElementById("number").value;
 
 
 
-const questionCount =
-document.getElementById("questions").value;
-
-
-
-const comments =
-document.getElementById("comments").value;
-
-
-
-
-const status =
-document.getElementById("status");
-
-
-
-status.innerHTML =
-"✈️ Building your calculus package...";
-
-
-
-
-const data = {
-
-
-grade: grade,
-
-topic: topic,
-
-difficulty: difficulty,
-
-questionCount: questionCount,
-
-comments: comments
-
-
-};
-
+const webhookURL =
+"YOUR_N8N_WEBHOOK_URL_HERE";
 
 
 
 try{
 
 
-const response = await fetch(
+document.getElementById("status").innerHTML =
+"Generating CalVecIn report...";
 
-"YOUR_N8N_WEBHOOK_URL",
 
-{
 
+const response = await fetch(webhookURL,{
 
 method:"POST",
-
 
 headers:{
 
@@ -79,12 +38,18 @@ headers:{
 },
 
 
-body:JSON.stringify(data)
+body:JSON.stringify({
+
+topic:topic,
+
+difficulty:difficulty,
+
+number:number
+
+})
 
 
-}
-
-);
+});
 
 
 
@@ -92,7 +57,7 @@ body:JSON.stringify(data)
 if(!response.ok){
 
 throw new Error(
-"Workflow failed"
+"Webhook error: " + response.status
 );
 
 }
@@ -100,18 +65,51 @@ throw new Error(
 
 
 
-const result =
-await response.json();
+// Receive DOCX binary file
+
+const blob =
+await response.blob();
 
 
 
-status.innerHTML =
-"✅ Your worksheet and answer key are ready!";
+
+// Create download
+
+const url =
+window.URL.createObjectURL(blob);
 
 
 
-console.log(result);
+const link =
+document.createElement("a");
 
+
+link.href=url;
+
+
+link.download =
+"CalVecIn_Practice_Report.docx";
+
+
+
+document.body.appendChild(link);
+
+
+link.click();
+
+
+
+link.remove();
+
+
+
+window.URL.revokeObjectURL(url);
+
+
+
+
+document.getElementById("status").innerHTML =
+"✅ Word report generated successfully!";
 
 
 }
@@ -124,9 +122,8 @@ catch(error){
 console.error(error);
 
 
-
-status.innerHTML =
-"❌ Connection error. Please try again.";
+document.getElementById("status").innerHTML =
+"❌ Error generating report.";
 
 
 }
